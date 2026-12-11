@@ -9,6 +9,7 @@ import { dirname, join } from 'node:path';
 
 import {
   changedFiles,
+  flutterCommand,
   GENERATED_DART,
   isMissingCommand,
   L10N_GEN_DIR,
@@ -25,7 +26,7 @@ const AREAS = [
     cwd: 'app',
     matches: (p) =>
       p.startsWith('app/') && /\.(dart|arb|yaml)$/.test(p) && !GENERATED_DART.test(p) && !p.startsWith(L10N_GEN_DIR),
-    steps: [['flutter analyze', 'flutter analyze']],
+    steps: [['flutter analyze', `${flutterCommand()} analyze`]],
   },
   {
     id: 'functions',

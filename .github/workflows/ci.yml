@@ -68,8 +68,15 @@ jobs:
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
+          # A mesma versão do .fvmrc (ADR 0009); o passo abaixo falha se as duas divergirem.
+          flutter-version: 3.50.1
           channel: stable
           cache: true
+      - name: Versão do Flutter igual à do .fvmrc
+        run: |
+          fixada=$(node -p "JSON.parse(require('fs').readFileSync('../.fvmrc', 'utf8')).flutter")
+          atual=$(flutter --version --machine | node -p "JSON.parse(require('fs').readFileSync(0)).frameworkVersion")
+          test "$fixada" = "$atual" || { echo "::error::CI usa Flutter $atual, mas o .fvmrc fixa $fixada"; exit 1; }
       - run: flutter pub get
       - run: flutter gen-l10n
       - name: Análise estática (com anotações no GitHub)
