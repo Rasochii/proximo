@@ -8,6 +8,7 @@ import 'package:proximo/features/auth/domain/auth_repository.dart';
 import 'package:proximo/features/auth/domain/staff_membership.dart';
 import 'package:proximo/features/auth/presentation/auth_providers.dart';
 import 'package:proximo/features/auth/presentation/login_view.dart';
+import 'package:proximo/features/barber_console/presentation/shift_screen_awake.dart';
 import 'package:proximo/features/barber_console/presentation/shop_console_view.dart';
 import 'package:proximo/features/shop/presentation/shop_providers.dart';
 import 'package:proximo/l10n/gen/app_localizations.dart';
@@ -85,6 +86,7 @@ class ConsolePage extends ConsumerWidget {
 }
 
 /// Console de uma barbearia: o nome dela no topo, a conta num menu e o expediente com a fila.
+/// Em expediente, a tela fica acesa.
 class _ShopConsole extends ConsumerWidget {
   const _ShopConsole({required this.shopId, required this.barberId, required this.onSignOut});
 
@@ -99,14 +101,19 @@ class _ShopConsole extends ConsumerWidget {
     // Os avisos do console (o "Desfazer") vivem neste ScaffoldMessenger, e não no do app: assim
     // saem da tela junto com o console, seja qual for a saída (sair da conta, trocar de rota,
     // perder o vínculo), e não sobram na tela de login de outra pessoa.
-    return ScaffoldMessenger(
-      child: _ConsoleScaffold(
-        title: shop.value?.name,
-        brandLeadsHome: false,
-        // No console em uso, sair fica a dois toques: um esbarrão não derruba a sessão no balcão.
-        accountAction: _AccountMenu(onSignOut: onSignOut),
-        bottomBar: ShopConsoleActionBar(shopId: shopId, barberId: barberId),
-        child: ShopConsoleView(shopId: shopId, barberId: barberId),
+    return ShiftScreenAwake(
+      key: ValueKey((shopId, barberId)),
+      shopId: shopId,
+      barberId: barberId,
+      child: ScaffoldMessenger(
+        child: _ConsoleScaffold(
+          title: shop.value?.name,
+          brandLeadsHome: false,
+          // No console em uso, sair fica a dois toques: um esbarrão não derruba a sessão no balcão.
+          accountAction: _AccountMenu(onSignOut: onSignOut),
+          bottomBar: ShopConsoleActionBar(shopId: shopId, barberId: barberId),
+          child: ShopConsoleView(shopId: shopId, barberId: barberId),
+        ),
       ),
     );
   }

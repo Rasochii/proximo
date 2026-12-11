@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:proximo/app.dart';
 import 'package:proximo/core/config/clock.dart';
 import 'package:proximo/core/config/provider_retry.dart';
+import 'package:proximo/core/device/screen_awake.dart';
 import 'package:proximo/core/firebase/backend_ports.dart';
 import 'package:proximo/core/firebase/firebase_providers.dart';
 import 'package:proximo/core/json/json.dart';
@@ -13,6 +14,7 @@ import 'package:proximo/features/auth/domain/auth_repository.dart';
 import 'package:proximo/features/auth/presentation/auth_providers.dart';
 
 import 'fake_auth.dart';
+import 'fake_screen_awake.dart';
 
 /// Documento `shops/barbearia-do-ze` no formato gravado pelo backend.
 JsonMap shopJson() => {
@@ -125,7 +127,9 @@ Future<void> pumpProximoApp(
   CallableInvoker? invoke,
   AuthRepository? auth,
   DateTime Function()? clock,
+  FakeScreenAwake? screenAwake,
 }) async {
+  final awake = screenAwake ?? FakeScreenAwake();
   final fakeAuth = auth ?? FakeAuthRepository();
   if (auth == null) addTearDown((fakeAuth as FakeAuthRepository).dispose);
   await tester.pumpWidget(
@@ -139,6 +143,7 @@ Future<void> pumpProximoApp(
         ),
         authRepositoryProvider.overrideWithValue(fakeAuth),
         if (clock != null) clockProvider.overrideWithValue(clock),
+        screenAwakeProvider.overrideWithValue(awake.set),
       ],
       child: const ProximoApp(),
     ),
