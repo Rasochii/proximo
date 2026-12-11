@@ -5,7 +5,7 @@ description: Como subir os emuladores do Firebase, popular dados de demonstraç�
 
 # Rodar localmente
 
-Tudo roda nos emuladores com o projeto `demo-proximo` (ADR 0006) — não precisa de conta Firebase. Pré-requisitos: Flutter ≥ 3.32, Node 22, **Java 21** (emulador do Firestore), Firebase CLI (`npm i -g firebase-tools`).
+Tudo roda nos emuladores com o projeto `demo-proximo` (ADR 0006) — não precisa de conta Firebase. Pré-requisitos: Flutter 3.50.1 do `.fvmrc` (`fvm install`; use `fvm flutter` nos comandos abaixo), Node 22, **Java 21** (emulador do Firestore), Firebase CLI (`npm i -g firebase-tools`).
 
 ## Primeira vez
 

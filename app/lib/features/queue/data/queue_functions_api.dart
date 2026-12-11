@@ -27,14 +27,11 @@ typedef Sleep = Future<void> Function(Duration duration);
 /// - Erros viram [Failure]s tipadas; o código de negócio vem de `details.code`.
 final class QueueFunctionsApi {
   QueueFunctionsApi({
-    required CallableInvoker invoke,
-    required RequestIdGenerator newRequestId,
+    required this._invoke,
+    required this._newRequestId,
     RetryPolicy retryPolicy = const RetryPolicy(),
-    Sleep sleep = Future<void>.delayed,
-  }) : _invoke = invoke,
-       _newRequestId = newRequestId,
-       _retry = retryPolicy,
-       _sleep = sleep;
+    this._sleep = Future<void>.delayed,
+  }) : _retry = retryPolicy;
 
   final CallableInvoker _invoke;
   final RequestIdGenerator _newRequestId;

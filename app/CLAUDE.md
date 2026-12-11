@@ -1,6 +1,6 @@
 # app/ — Flutter
 
-Flutter ≥ 3.32 · Dart ^3.8 · Riverpod 3 + riverpod_generator · go_router 16 · freezed 3 · Firebase (Auth, Firestore, Functions, App Check) · very_good_analysis 9 · mocktail.
+Flutter 3.50.1 (fixado no `.fvmrc`, ADR 0009) · Dart ^3.14 · Riverpod 3 + riverpod_generator · go_router 16 · freezed 3 · Firebase (Auth, Firestore, Functions, App Check) · very_good_analysis 9 · mocktail.
 Os alvos são Android, iOS e **Web**. A rota `/b/:slug` é aberta pelo QR Code no navegador.
 
 ## Estrutura
@@ -42,6 +42,7 @@ A regra de negócio da fila (posição, ETA, transições) **fica no servidor**.
 
 ## UI
 
+- Widgets do Material vêm de `package:material_ui/material_ui.dart` (e os do Cupertino, de `package:cupertino_ui`). `package:flutter/material.dart` está descontinuado desde o Flutter 3.47.
 - Material 3 via `AppTheme`. Espaçamentos e raios vêm só de `Insets` (escala de 4 pt). Não use cores nem tamanhos mágicos.
 - Os números da fila usam algarismos tabulares (já configurados no tema `display*`).
 - Toda tela tem estados de carregando, vazio, erro (com ação de tentar de novo) e, quando fizer sentido, offline.
