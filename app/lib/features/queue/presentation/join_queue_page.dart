@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:proximo/core/router/app_router.dart';
 import 'package:proximo/core/theme/app_theme.dart';
 import 'package:proximo/core/widgets/site_shell.dart';

@@ -33,7 +33,7 @@ proximo/
 
 Tudo roda nos **emuladores do Firebase**: não é preciso conta Firebase, Apple ou Google Play ([ADR 0006](docs/adr/0006-desenvolvimento-local-com-emuladores.md)).
 
-**Pré-requisitos:** Flutter 3.32+ · Node 22 · Java 21 (emulador do Firestore) · Firebase CLI (`npm i -g firebase-tools`).
+**Pré-requisitos:** Flutter 3.50.1, fixado no `.fvmrc` (com o [fvm](https://fvm.app): `fvm install` e depois `fvm flutter …`; [ADR 0009](docs/adr/0009-versao-do-flutter-fixada.md)) · Node 22 · Java 21 (emulador do Firestore) · Firebase CLI (`npm i -g firebase-tools`).
 
 ```sh
 git clone https://github.com/Rasochii/proximo.git

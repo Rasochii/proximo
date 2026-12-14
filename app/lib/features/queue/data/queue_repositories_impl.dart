@@ -9,10 +9,9 @@ import 'package:proximo/features/queue/domain/queue_types.dart';
 /// Leituras em tempo real pelo Firestore (somente leitura — ADR 0004) e comandos pelas callables.
 final class CustomerQueueRepositoryImpl implements CustomerQueueRepository {
   const CustomerQueueRepositoryImpl({
-    required DocumentWatcher watch,
-    required QueueFunctionsApi api,
-  }) : _watch = watch,
-       _api = api;
+    required this._watch,
+    required this._api,
+  });
 
   final DocumentWatcher _watch;
   final QueueFunctionsApi _api;

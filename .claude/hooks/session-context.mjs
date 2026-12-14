@@ -4,7 +4,17 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { changedFiles, countByArea, currentPhase, git, readInput, ROOT, VERIFY_CACHE } from './lib.mjs';
+import {
+  changedFiles,
+  countByArea,
+  currentPhase,
+  dartCommand,
+  flutterCommand,
+  git,
+  readInput,
+  ROOT,
+  VERIFY_CACHE,
+} from './lib.mjs';
 
 const input = await readInput();
 const lines = ['## Contexto do repositório (gerado pelo hook SessionStart)'];
@@ -67,11 +77,14 @@ try {
 
 // Código gerado ausente (comum após clone ou troca de branch).
 const pending = [];
+if (existsSync(join(ROOT, '.fvmrc')) && flutterCommand() !== 'fvm flutter') {
+  pending.push('o fvm não está instalado: a versão do Flutter fixada no `.fvmrc` (ADR 0009) não será usada → instale o fvm e rode `fvm install`');
+}
 if (existsSync(join(ROOT, 'app/lib/l10n')) && !existsSync(join(ROOT, 'app/lib/l10n/gen/app_localizations.dart'))) {
-  pending.push('strings não geradas → `cd app && flutter gen-l10n`');
+  pending.push(`strings não geradas → \`cd app && ${flutterCommand()} gen-l10n\``);
 }
 if (missingCodegen(join(ROOT, 'app/lib'))) {
-  pending.push('arquivos *.g.dart/*.freezed.dart faltando → `cd app && dart run build_runner build --delete-conflicting-outputs`');
+  pending.push(`arquivos *.g.dart/*.freezed.dart faltando → \`cd app && ${dartCommand()} run build_runner build --delete-conflicting-outputs\``);
 }
 if (existsSync(join(ROOT, 'functions/package.json')) && !existsSync(join(ROOT, 'functions/node_modules'))) {
   pending.push('dependências do backend não instaladas → `cd functions && npm install`');

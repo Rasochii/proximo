@@ -36,7 +36,7 @@ Plano completo em `docs/PLANO_DE_ACAO.md` · decisões em `docs/adr/` · regras 
 | Trava de revisão e veredito | `node --test .claude/hooks/review-rules.test.mjs .claude/hooks/review-gate.test.mjs .github/scripts/veredito-revisao.test.mjs` |
 | Emuladores e seed | skill `rodar-local` |
 
-O CI (`.github/workflows/ci.yml`) roda exatamente esses comandos.
+O CI (`.github/workflows/ci.yml`) roda exatamente esses comandos. A versão do Flutter é a do `.fvmrc` (ADR 0009): com o fvm instalado, rode `fvm flutter …` e `fvm dart …`, como fazem os hooks.
 
 ## Ambiente
 

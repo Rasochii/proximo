@@ -2,7 +2,18 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { GENERATED_DART, isMissingCommand, L10N_GEN_DIR, readInput, ROOT, run, tail, toRepoPath } from './lib.mjs';
+import {
+  dartCommand,
+  flutterCommand,
+  GENERATED_DART,
+  isMissingCommand,
+  L10N_GEN_DIR,
+  readInput,
+  ROOT,
+  run,
+  tail,
+  toRepoPath,
+} from './lib.mjs';
 
 const input = await readInput();
 const rel = toRepoPath(input.tool_input?.file_path);
@@ -19,7 +30,7 @@ function fail(message) {
 
 if (rel.endsWith('.dart') && !GENERATED_DART.test(rel) && !rel.startsWith(L10N_GEN_DIR)) {
   // Rodar dentro de app/ faz o dart format respeitar o page_width do analysis_options.yaml.
-  const result = run(`dart format "${appRel}"`, appDir);
+  const result = run(`${dartCommand()} format "${appRel}"`, appDir);
   if (!result.ok && !isMissingCommand(result.output)) {
     fail(`dart format falhou em ${rel} (provável erro de sintaxe):\n${tail(result.output, 30)}`);
   }
@@ -38,7 +49,7 @@ if (rel.endsWith('.dart') && !GENERATED_DART.test(rel) && !rel.startsWith(L10N_G
 }
 
 if (/^app\/lib\/l10n\/[^/]+\.arb$/.test(rel)) {
-  const result = run('flutter gen-l10n', appDir);
+  const result = run(`${flutterCommand()} gen-l10n`, appDir);
   if (!result.ok && !isMissingCommand(result.output)) {
     fail(`flutter gen-l10n falhou depois de editar ${rel}:\n${tail(result.output, 30)}`);
   }

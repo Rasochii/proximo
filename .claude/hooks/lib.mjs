@@ -1,6 +1,7 @@
 // Utilitários compartilhados pelos hooks do Claude Code deste projeto.
 // Escritos em Node (já é pré-requisito do projeto) para funcionarem igual no Windows, macOS e Linux.
 import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,6 +28,20 @@ export function toRepoPath(filePath) {
   const rel = relative(ROOT, abs);
   if (rel === '' || rel.startsWith('..') || isAbsolute(rel)) return null;
   return rel.split(sep).join('/');
+}
+
+/**
+ * Comando do Flutter: `fvm flutter` quando o repositório fixa a versão no .fvmrc e o fvm está instalado
+ * (ADR 0009); senão, o `flutter` do PATH, para quem ainda não instalou o fvm continuar com os hooks.
+ */
+export function flutterCommand() {
+  flutterCommand.cached ??= existsSync(resolve(ROOT, '.fvmrc')) && run('fvm --version').ok ? 'fvm flutter' : 'flutter';
+  return flutterCommand.cached;
+}
+
+/** O `dart` da mesma versão do Flutter: o formatador muda de uma versão para outra. */
+export function dartCommand() {
+  return flutterCommand() === 'fvm flutter' ? 'fvm dart' : 'dart';
 }
 
 /** Executa um comando via shell (necessário no Windows para flutter.bat / npm.cmd). */

@@ -10,8 +10,8 @@ description: Checklist para concluir uma tarefa no Próximo! — verificações 
 Só as áreas tocadas:
 
 ```sh
-# app/
-cd app && flutter analyze && flutter test
+# app/ (com o fvm instalado, use fvm flutter: a versão é a do .fvmrc, ADR 0009)
+cd app && fvm flutter analyze && fvm flutter test
 # functions/
 cd functions && npm run typecheck && npm run lint && npm test && npm run test:coverage
 # firestore.rules, transações ou concorrência
