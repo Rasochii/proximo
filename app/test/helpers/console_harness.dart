@@ -6,6 +6,7 @@ import 'package:proximo/features/barber_console/presentation/console_controller.
 
 import 'fake_auth.dart';
 import 'fake_callables.dart';
+import 'fake_screen_awake.dart';
 import 'fixtures.dart';
 
 const _shop = 'shops/barbearia-do-ze';
@@ -45,6 +46,7 @@ Future<({FakeDocuments docs, FakeCallables backend})> openConsole(
   JsonMap? queue,
   FakeCallables? backend,
   DateTime Function()? clock,
+  FakeScreenAwake? screenAwake,
 }) async {
   final docs = consoleDocuments(queue: queue);
   final auth = FakeAuthRepository(signedInAs: barberZe);
@@ -58,6 +60,7 @@ Future<({FakeDocuments docs, FakeCallables backend})> openConsole(
     invoke: callables.invoke,
     auth: auth,
     clock: clock,
+    screenAwake: screenAwake,
   );
   // Pela rota, e não pelo botão da inicial: assim o teste não depende do layout da inicial.
   GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/console');
